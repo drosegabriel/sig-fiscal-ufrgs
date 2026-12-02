@@ -74,13 +74,11 @@
         </div>
 
         <div style="display: flex; align-items: center; gap: 1rem; flex-wrap: wrap;" class="no-print">
-          <!-- SMOOTH BRUTALIST INPUT (insira nome.txt) -->
           <div class="brutalist-container" style="width: 240px;">
             <input id="filtroMunicipio" placeholder="Buscar município..." class="brutalist-input" type="text" />
             <label class="brutalist-label">FILTRAR HISTÓRICO</label>
           </div>
 
-          <!-- CHECKBOX RISCO À MÃO (chekcbox risco.txt) -->
           <div class="checkbox-wrapper">
             <input type="checkbox" class="check" id="chkSoFavoritos" />
             <label for="chkSoFavoritos" class="label">
@@ -161,16 +159,16 @@
             <td class="mono"><strong>${m.periodo}</strong></td>
             <td class="num">${MscEngine.formatarMoeda(m.recBruta)}</td>
             <td class="num">${MscEngine.formatarMoeda(m.dedRcl)}</td>
-            <td class="num"><strong>${MscEngine.formatarMoeda(m.rclMensal)}</strong></td>
+            <td class="num"><strong class="total-pink">${MscEngine.formatarMoeda(m.rclMensal)}</strong></td>
             <td class="num">${MscEngine.formatarMoeda(m.dtpExecutivo)}</td>
             <td class="num">${MscEngine.formatarMoeda(m.dtpLegislativo)}</td>
-            <td class="num"><strong>${MscEngine.formatarPct(pct)}</strong></td>
+            <td class="num"><strong class="total-pink">${MscEngine.formatarPct(pct)}</strong></td>
           </tr>`;
       }).join('');
 
       const t = est.totais;
       tbody.innerHTML = linhas + `
-        <tr style="background:#EDDCD9; font-weight:700;">
+        <tr class="row-total-pink">
           <td>TOTAL (12M)</td>
           <td class="num">${MscEngine.formatarMoeda(est.meses.reduce((a, m) => a + m.recBruta, 0))}</td>
           <td class="num">${MscEngine.formatarMoeda(est.meses.reduce((a, m) => a + m.dedRcl, 0))}</td>
@@ -226,10 +224,10 @@
             <td class="mono">${new Date(row.created_at).toLocaleString('pt-BR')}</td>
             <td><strong>${row.municipio}</strong><br><small class="mono">${row.codigo_siconfi}</small></td>
             <td class="mono">${row.periodo_final}</td>
-            <td class="num">${MscEngine.formatarMoeda(row.rcl)}</td>
-            <td class="num">${MscEngine.formatarMoeda(row.dtp)}</td>
-            <td class="num"><strong>${MscEngine.formatarPct(row.percentual_dtp)}</strong></td>
-            <td style="max-width: 180px; font-size: 0.78rem;">${row.parecer_analise || '—'}</td>
+            <td class="num"><strong class="total-pink">${MscEngine.formatarMoeda(row.rcl)}</strong></td>
+            <td class="num"><strong class="total-pink">${MscEngine.formatarMoeda(row.dtp)}</strong></td>
+            <td class="num"><strong class="total-pink">${MscEngine.formatarPct(row.percentual_dtp)}</strong></td>
+            <td style="max-width: 180px; font-size: 0.82rem;">${row.parecer_analise || '—'}</td>
             <td class="no-print">
               <button type="button" class="btn-std danger" onclick="excluirLinha(${row.id})">Excluir</button>
             </td>
