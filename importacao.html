@@ -8,10 +8,10 @@
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
   <style>
-    .audit-list { list-style: none; display: grid; gap: 0.65rem; }
+    .audit-list { list-style: none; display: grid; gap: 0.6rem; }
     .audit-row {
-      padding: 0.7rem 0.9rem; border-radius: 8px; border: 1.5px solid #264143;
-      border-left: 5px solid #64748b; background: #fff; font-size: 0.85rem;
+      padding: 0.65rem 0.85rem; border-radius: 8px; border: 1.5px solid #264143;
+      border-left: 5px solid #64748b; background: #fff; font-size: 0.94rem;
     }
     .audit-row.ok { border-left-color: #16a34a; background: #f0fdf4; }
     .audit-row.warn { border-left-color: #d97706; background: #fffbeb; }
@@ -40,12 +40,12 @@
   </header>
 
   <main class="container import-stage-layout">
-    <!-- Lateral Esquerda (Quadro Verde): fase 1.png -->
+    <!-- Lateral Esquerda: fase 1.png (sem moldura) -->
     <aside class="side-art-left" aria-label="Ilustração Fase 1">
       <img src="assets/fase 1.png" alt="Fase 1 - Importação MSC" />
     </aside>
 
-    <!-- Conteúdo Central: Módulo 1 -->
+    <!-- Conteúdo Central -->
     <div>
       <div class="page-header">
         <div>
@@ -66,7 +66,6 @@
       <div id="statusMsg" class="alert-box"></div>
 
       <div class="grid-2">
-        <!-- CARD DE UPLOAD COM BAÚ 3D MINECRAFT -->
         <section class="card">
           <h2 class="card-title">Baú de Importação MSC (CSV / ZIP)</h2>
           <p class="card-subtitle">
@@ -93,11 +92,10 @@
             </div>
           </div>
 
-          <!-- SWITCH ON/OFF -->
-          <div style="display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 0.85rem; background: #EDDCD9; border: 2px solid #264143; border-radius: 10px; margin-top: 0.5rem;">
+          <div style="display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 0.75rem; background: #EDDCD9; border: 2px solid #264143; border-radius: 10px; margin-top: 0.45rem;">
             <div>
-              <strong style="font-size: 0.86rem; color: #264143;">Salvar automaticamente no Supabase</strong>
-              <div style="font-size: 0.76rem; color: #475569;">Desative para evitar duplicatas durante testes rápidos.</div>
+              <strong style="font-size: 0.96rem; color: #264143;">Salvar automaticamente no Supabase</strong>
+              <div style="font-size: 0.86rem; color: #475569;">Desative para evitar duplicatas durante testes rápidos.</div>
             </div>
             <label class="neo-switch">
               <input id="chkAutoSave" type="checkbox" class="toggle" checked />
@@ -105,8 +103,8 @@
             </label>
           </div>
 
-          <div style="margin-top: 1.25rem; padding-top: 1rem; border-top: 1.5px dashed #94a3b8;">
-            <p style="font-size: 0.82rem; color: var(--ink-soft); margin-bottom: 0.65rem;">
+          <div style="margin-top: 1rem; padding-top: 0.85rem; border-top: 1.5px dashed #94a3b8;">
+            <p style="font-size: 0.92rem; color: var(--ink-soft); margin-bottom: 0.55rem;">
               <strong>Carregamento rápido de demonstração</strong> (não cria duplicatas no Supabase):
             </p>
             <div style="display: flex; gap: 0.6rem; flex-wrap: wrap;">
@@ -116,7 +114,6 @@
           </div>
         </section>
 
-        <!-- CARD DE AUDITORIA COM PRISMA 3D E FANTASMA PAC-MAN -->
         <section class="card">
           <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem;">
             <div>
@@ -141,7 +138,7 @@
                 <span class="shadow"></span>
               </div>
             </div>
-            <p style="font-size: 0.85rem; font-weight: 700; color: var(--brand); margin-top: 0.5rem;">
+            <p style="font-size: 0.95rem; color: var(--brand); margin-top: 0.5rem;">
               Processando matrizes e aplicando regras da STN...
             </p>
           </div>
@@ -153,7 +150,7 @@
       </div>
     </div>
 
-    <!-- Lateral Direita Inferior (Quadro Rosa): koopas.jpg -->
+    <!-- Lateral Direita Inferior: koopas.jpg (sem moldura) -->
     <aside class="side-art-right" aria-label="Ilustração Koopas">
       <img src="assets/koopas.jpg" alt="Koopas - Auditoria Fiscal" />
     </aside>

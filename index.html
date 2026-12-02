@@ -22,93 +22,82 @@
     </div>
   </header>
 
-  <main class="container index-container" style="display: flex; align-items: center; justify-content: center;">
-    <div class="login-grid-arena">
-      <!-- COLUNA 1 (ESQUERDA): Logo UFRGS + Apresentação + Fotos das Professoras -->
-      <div class="index-left-col">
-        <!-- Quadro Rosa: Logo UFRGS -->
-        <div class="ufrgs-logo-box">
-          <img src="assets/logo rosa ufrgs.png" alt="Logo UFRGS" />
-        </div>
+  <main class="index-full">
+    <!-- ESQUERDA + CENTRO: TUDO LIMPO SOBRE A FOLHA DE CADERNO (SEM MOLDURAS) -->
+    <div class="index-paper-zone">
+      <section class="index-editorial">
+        <img src="assets/logo rosa ufrgs.png" alt="Logo UFRGS" class="ufrgs-logo-clean" />
 
-        <!-- Apresentação Editorial -->
-        <section class="card" style="padding: 1.15rem 1.25rem;">
-          <span class="badge badge-info" style="margin-bottom: 0.55rem;">UFRGS • CONTABILIDADE PÚBLICA</span>
-          <h1 style="font-size: 1.85rem; color: var(--brand); line-height: 1.08; margin-bottom: 0.55rem;">
-            Análise Fiscal Municipal via Matriz de Saldos Contábeis
-          </h1>
-          <p style="color: var(--ink-soft); font-size: 0.86rem; margin-bottom: 0;">
-            Importação em lote (<strong>.CSV</strong> ou <strong>.ZIP</strong>) dos 12 meses da
-            <strong>MSC Agregada</strong>, com apuração automática de <strong>RCL Ajustada</strong> e
-            <strong>Despesa Total com Pessoal (DTP)</strong> por Poder.
-          </p>
-        </section>
+        <span class="badge badge-info">UFRGS • CONTABILIDADE PÚBLICA</span>
 
-        <!-- Quadro Laranja: Professoras Orientadoras -->
-        <section class="profes-box">
-          <div class="profes-header">Docentes Responsáveis • SIG I & II</div>
-          <div class="profes-grid">
-            <div class="profe-card">
+        <h1>Análise Fiscal Municipal via Matriz de Saldos Contábeis</h1>
+
+        <p>
+          Importação em lote (<strong>.CSV</strong> ou <strong>.ZIP</strong>) dos 12 meses da
+          <strong>MSC Agregada</strong>, aplicando automaticamente os mapeamentos oficiais da STN para apuração de
+          <strong>RCL Ajustada</strong> e <strong>Despesa Total com Pessoal (DTP)</strong> por Poder.
+        </p>
+
+        <!-- Professoras sem moldura -->
+        <div class="profes-clean-wrap">
+          <div class="profes-clean-title">Docentes Responsáveis • SIG I & II</div>
+          <div class="profes-clean-grid">
+            <div class="profe-clean-item">
               <img src="assets/momo1.jpg" alt="Profa. Fernanda Momo" />
               <span class="profe-nome">Fernanda Momo</span>
             </div>
-            <div class="profe-card">
+            <div class="profe-clean-item">
               <img src="assets/schiavi 1.jpg" alt="Profa. Giovana Schiavi" />
               <span class="profe-nome">Giovana Schiavi</span>
             </div>
           </div>
-        </section>
-      </div>
-
-      <!-- COLUNA 2 (CENTRO-ESQUERDA): Formulário de Acesso Interno (Mario) -->
-      <section class="retro-form-wrap">
-        <div id="retroFormBox" class="retro-form-area">
-          <p class="retro-title">ENTRAR NO SIG</p>
-          <p class="hand-accent" style="color: #475569; font-size: 0.98rem; margin-bottom: 0.35rem;">
-            Acesso Interno (Gestor / Técnico)
-          </p>
-          <div id="authAlert" class="alert-box" style="width: 100%; margin-top: 0.45rem;"></div>
-
-          <form id="loginForm" style="width: 100%;">
-            <div class="retro-group">
-              <label class="retro-sub" for="email">E-mail / Usuário</label>
-              <input placeholder="Digite seu e-mail institucional" id="email" class="retro-input" type="email" required />
-            </div>
-            <div class="retro-group">
-              <label class="retro-sub" for="password">Senha</label>
-              <input placeholder="Digite sua senha" id="password" class="retro-input" type="password" required />
-            </div>
-            <button type="submit" id="btnLogin" class="retro-btn">ACESSAR SISTEMA</button>
-          </form>
-
-          <p style="font-size: 0.76rem; color: #475569; margin-top: 0.65rem;">
-            Para acesso público sem senha, clique no <strong>Yoshi</strong> ao lado.
-          </p>
         </div>
       </section>
 
-      <!-- COLUNA 3 (DIREITA): Seleção Interativa de Personagens Lado a Lado -->
-      <section class="character-select-panel">
-        <h2 class="select-title">SELECIONE SEU PERFIL</h2>
-        <p class="select-subtitle">Clique no personagem para iniciar a sessão</p>
+      <!-- Formulário sem fundo (direto na folha de caderno) -->
+      <section id="retroFormBox" class="clean-form-wrap">
+        <p class="retro-title">ENTRAR NO SIG</p>
+        <p style="font-size: 0.98rem; color: var(--ink-soft); margin-bottom: 0.45rem;">
+          Acesso Interno (Gestor / Técnico)
+        </p>
 
-        <div class="character-select-grid">
-          <!-- MARIO: Foca e destaca o formulário de e-mail/senha -->
-          <div id="cardMario" class="char-card mario" onclick="selecionarMario()" role="button" tabindex="0" aria-label="Selecionar Mario - Acesso Interno">
-            <img src="assets/novo mario.png" alt="Mario • Interno" />
-            <span class="char-hint">Login com Senha</span>
+        <div id="authAlert" class="alert-box" style="width: 100%; margin-top: 0.4rem;"></div>
+
+        <form id="loginForm" style="width: 100%;">
+          <div class="retro-group">
+            <label class="retro-sub" for="email">E-mail / Usuário</label>
+            <input placeholder="Digite seu e-mail institucional" id="email" class="retro-input" type="email" required />
           </div>
-
-          <!-- YOSHI: Entra direto como Usuário Externo -->
-          <div id="cardYoshi" class="char-card yoshi" onclick="entrarUsuarioExterno()" role="button" tabindex="0" aria-label="Selecionar Yoshi - Usuário Externo">
-            <img src="assets/novo yoshi.png" alt="Yoshi • Externo" />
-            <span class="char-hint">Acesso Direto</span>
+          <div class="retro-group">
+            <label class="retro-sub" for="password">Senha</label>
+            <input placeholder="Digite sua senha" id="password" class="retro-input" type="password" required />
           </div>
-        </div>
+          <button type="submit" id="btnLogin" class="retro-btn">ACESSAR SISTEMA</button>
+        </form>
 
-        <div id="charToast" class="char-toast"></div>
+        <p style="font-size: 0.92rem; color: var(--ink-soft); margin-top: 0.65rem;">
+          Para acesso público sem senha, clique no <strong>Yoshi</strong> ao lado.
+        </p>
       </section>
     </div>
+
+    <!-- DIREITA: FUNDO "fundo cunt.jpg" + MARIO E YOSHI LADO A LADO SEM MOLDURA -->
+    <aside class="character-arena-right">
+      <h2 class="select-title">SELECIONE SEU PERFIL</h2>
+      <p class="select-subtitle">Clique no Mario para login interno ou no Yoshi para acesso externo</p>
+
+      <div class="character-select-grid">
+        <button type="button" id="cardMario" class="char-clean-btn mario" onclick="selecionarMario()" aria-label="Selecionar Mario - Acesso Interno">
+          <img src="assets/novo mario.png" alt="Mario • Interno" />
+        </button>
+
+        <button type="button" id="cardYoshi" class="char-clean-btn yoshi" onclick="entrarUsuarioExterno()" aria-label="Selecionar Yoshi - Usuário Externo">
+          <img src="assets/novo yoshi.png" alt="Yoshi • Externo" />
+        </button>
+      </div>
+
+      <div id="charToast" class="char-toast"></div>
+    </aside>
   </main>
 
   <footer class="site-footer">
@@ -126,7 +115,6 @@
     const cardYoshi = document.getElementById('cardYoshi');
     const charToast = document.getElementById('charToast');
 
-    // Clicar no MARIO -> Destaca o personagem e direciona o foco para o formulário de e-mail/senha
     function selecionarMario() {
       cardYoshi.classList.remove('selecionado');
       cardMario.classList.add('selecionado');
@@ -135,12 +123,9 @@
       charToast.className = 'char-toast mario-msg';
       charToast.textContent = 'Mario selecionado! Informe seu e-mail e senha ao lado para entrar.';
 
-      const emailInput = document.getElementById('email');
-      emailInput.focus();
-      retroFormBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      document.getElementById('email').focus();
     }
 
-    // Clicar no YOSHI -> Exibe a mensagem e entra direto no painel como Usuário Externo
     function entrarUsuarioExterno() {
       cardMario.classList.remove('selecionado');
       retroFormBox.classList.remove('destaque-mario');
@@ -156,10 +141,9 @@
 
       setTimeout(() => {
         window.location.href = 'painel.html';
-      }, 1400);
+      }, 1300);
     }
 
-    // Envio do formulário de login (Supabase -> importacao.html)
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
       cardMario.classList.add('selecionado');
@@ -183,7 +167,7 @@
         charToast.textContent = 'Bem-vindo, Gestor (Mario)! Abrindo Importação...';
         setTimeout(() => {
           window.location.href = 'importacao.html';
-        }, 1200);
+        }, 1100);
       }
     });
   </script>

@@ -8,9 +8,10 @@
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <style>
-    .kpi-label { font-size: 0.76rem; font-weight: 700; color: var(--brand); text-transform: uppercase; letter-spacing: 0.04em; }
-    .kpi-value { font-size: 1.38rem; font-weight: 700; color: #0f172a; margin: 0.4rem 0 0.25rem; }
-    .kpi-note { font-size: 0.77rem; color: var(--ink-muted); }
+    .kpi-card { padding: 0.8rem 1.05rem; display: flex; flex-direction: column; justify-content: space-between; }
+    .kpi-label { font-size: 0.88rem; color: var(--brand); letter-spacing: 0.04em; }
+    .kpi-value { font-size: 1.55rem; font-weight: 700; color: #0f172a; margin: 0.2rem 0 0.1rem; }
+    .kpi-note { font-size: 0.85rem; color: var(--ink-muted); }
   </style>
 </head>
 <body>
@@ -45,7 +46,7 @@
         <div class="fav-wrap" id="favBoxPainel" style="display: none;">
           <input type="checkbox" id="favAtual" />
           <label for="favAtual">
-            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
             <div class="action">
               <span class="option-1">Favoritar Análise</span>
               <span class="option-2">Nos Favoritos</span>
@@ -66,7 +67,7 @@
       </div>
     </div>
 
-    <div id="emptyState" class="card" style="display: none; text-align: center; padding: 2.5rem;">
+    <div id="emptyState" class="card" style="display: none; text-align: center; padding: 2.25rem;">
       <h2 class="card-title">Nenhuma Matriz de Saldos Contábeis carregada</h2>
       <p class="card-subtitle">Importe os 12 arquivos CSV/ZIP no Módulo 1 ou abra uma base de demonstração.</p>
       <div style="display: flex; gap: 0.75rem; justify-content: center; flex-wrap: wrap;">
@@ -78,12 +79,12 @@
 
     <div id="dashboardContent" style="display: none;">
       <!-- FILTRO DE PODERES -->
-      <section class="card no-print" style="margin-bottom: 1.25rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
+      <section class="card no-print" style="margin-bottom: 0.85rem; padding: 0.7rem 1.15rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.85rem;">
         <div>
-          <strong style="font-size: 0.9rem; color: var(--brand);">Filtrar Poderes na DTP (LRF art. 20):</strong>
-          <div style="font-size: 0.76rem; color: var(--ink-muted);">
-            Nota: a <strong>RCL é única do Município</strong> (base legal comum); os checkboxes abaixo ajustam a DTP, os limites e os gráficos.
-          </div>
+          <strong style="font-size: 0.96rem; color: var(--brand);">Filtrar Poderes na DTP (LRF art. 20):</strong>
+          <span style="font-size: 0.9rem; color: var(--ink-muted); margin-left: 0.35rem;">
+            A <strong>RCL é única do Município</strong>; os checkboxes ajustam a DTP, os limites e os gráficos.
+          </span>
         </div>
         <form class="my-form" id="formPoderes">
           <div><input id="chkExec" type="checkbox" checked /><label for="chkExec">Executivo (54%)</label></div>
@@ -92,32 +93,62 @@
         </form>
       </section>
 
-      <!-- 4 KPIs -->
-      <section class="grid-4" style="margin-bottom: 1.25rem;">
-        <div class="card">
+      <!-- 4 KPIs DISTRIBUÍDOS EM LARGURA TOTAL -->
+      <section class="grid-4" style="margin-bottom: 0.9rem;">
+        <div class="card kpi-card">
           <div class="kpi-label">Receita Corrente Líquida (12M)</div>
           <div class="kpi-value" id="kpiRcl">R$ 0,00</div>
           <div class="kpi-note">Única do Município (Anexo 3 RREO)</div>
         </div>
-        <div class="card">
+        <div class="card kpi-card">
           <div class="kpi-label">RCL Ajustada p/ Pessoal (IX)</div>
           <div class="kpi-value" id="kpiRclAjustada">R$ 0,00</div>
           <div class="kpi-note" id="lblDedAjuste">Deduzidas emendas (CO) e ACS (FR 604)</div>
         </div>
-        <div class="card">
+        <div class="card kpi-card">
           <div class="kpi-label" id="lblDtpTitulo">DTP Selecionada (Liquidadas)</div>
           <div class="kpi-value" id="kpiDtp">R$ 0,00</div>
           <div class="kpi-note" id="lblDtpNota">Somente despesas executadas/liquidadas</div>
         </div>
-        <div class="card">
+        <div class="card kpi-card">
           <div class="kpi-label">Relação DLP / RCL Ajustada</div>
           <div class="kpi-value" id="kpiPct">0,00%</div>
           <div id="badgeLimite"></div>
         </div>
       </section>
 
+      <!-- LINHA 1 DE GRÁFICOS VISÍVEL LOGO ABAIXO DOS KPIS -->
+      <section class="grid-2" style="margin-bottom: 0.9rem;">
+        <div class="chart-card-modern">
+          <h2 class="card-title">Confronto Receita (RCL) vs. Despesa (DLP) &amp; Razão %</h2>
+          <p class="card-subtitle">Barras agrupadas (R$) com linha sobreposta da razão <code>% DLP / RCL</code> no eixo direito.</p>
+          <div class="chart-box"><canvas id="chartEvolucao"></canvas></div>
+        </div>
+
+        <div class="chart-card-modern" style="animation-delay: 0.1s;">
+          <h2 class="card-title">Indicador RCL: Tendência Mensal de Arrecadação</h2>
+          <p class="card-subtitle">Evolução mensal da Receita Corrente Líquida com preenchimento gradiente arco-íris.</p>
+          <div class="chart-box"><canvas id="chartRclTrend"></canvas></div>
+        </div>
+      </section>
+
+      <!-- LINHA 2 DE GRÁFICOS -->
+      <section class="grid-2" style="margin-bottom: 0.9rem;">
+        <div class="chart-card-modern" style="animation-delay: 0.15s;">
+          <h2 class="card-title">Indicador DTP &amp; Termômetro dos Limites LRF (%)</h2>
+          <p class="card-subtitle">Comparativo colorido em barras horizontais: comprometimento atual vs. Alerta, Prudencial e Máximo.</p>
+          <div class="chart-box"><canvas id="chartLimitesLrf"></canvas></div>
+        </div>
+
+        <div class="chart-card-modern" style="animation-delay: 0.2s;">
+          <h2 class="card-title" id="tituloPizza">Composição das Receitas Correntes (12M)</h2>
+          <p class="card-subtitle" id="subPizza">Atualiza conforme os Poderes selecionados (valores em R$ e % no cursor).</p>
+          <div class="chart-box"><canvas id="chartComposicao"></canvas></div>
+        </div>
+      </section>
+
       <!-- QUADRO COMPARATIVO DOS PODERES -->
-      <section class="card" style="margin-bottom: 1.25rem;">
+      <section class="card" style="margin-bottom: 0.9rem;">
         <h2 class="card-title">Despesa Líquida com Pessoal por Poder (Executadas / Liquidadas — 12M)</h2>
         <p class="card-subtitle">Abertura oficial por <code>PO</code> municipal: Prefeitura/RPPS (<code>10131</code>/<code>10132</code>) e Câmara Municipal (<code>20231</code>).</p>
         <div class="table-wrap">
@@ -133,36 +164,6 @@
             </thead>
             <tbody id="tbodyPoderes"></tbody>
           </table>
-        </div>
-      </section>
-
-      <!-- LINHA 1 DE GRÁFICOS (ARCO-ÍRIS + ANIMAÇÕES): CONFRONTO BARRAS+LINHA & INDICADOR RCL -->
-      <section class="grid-2" style="margin-bottom: 1.25rem;">
-        <div class="chart-card-modern">
-          <h2 class="card-title">Confronto Receita (RCL) vs. Despesa (DLP) &amp; Razão %</h2>
-          <p class="card-subtitle">Barras agrupadas (R$) com linha sobreposta da razão <code>% DLP / RCL</code> no eixo direito.</p>
-          <div class="chart-box"><canvas id="chartEvolucao"></canvas></div>
-        </div>
-
-        <div class="chart-card-modern" style="animation-delay: 0.1s;">
-          <h2 class="card-title">Indicador RCL: Tendência Mensal de Arrecadação</h2>
-          <p class="card-subtitle">Evolução mensal da Receita Corrente Líquida com preenchimento gradiente arco-íris.</p>
-          <div class="chart-box"><canvas id="chartRclTrend"></canvas></div>
-        </div>
-      </section>
-
-      <!-- LINHA 2 DE GRÁFICOS: BARRAS HORIZONTAIS LRF (ESTILO PIPELINE) & ROSCA DINÂMICA -->
-      <section class="grid-2" style="margin-bottom: 1.25rem;">
-        <div class="chart-card-modern" style="animation-delay: 0.2s;">
-          <h2 class="card-title">Indicador DTP &amp; Termômetro dos Limites LRF (%)</h2>
-          <p class="card-subtitle">Comparativo colorido em barras horizontais: comprometimento atual vs. Alerta, Prudencial e Máximo.</p>
-          <div class="chart-box"><canvas id="chartLimitesLrf"></canvas></div>
-        </div>
-
-        <div class="chart-card-modern" style="animation-delay: 0.3s;">
-          <h2 class="card-title" id="tituloPizza">Composição das Receitas Correntes (12M)</h2>
-          <p class="card-subtitle" id="subPizza">Atualiza conforme os Poderes selecionados (valores em R$ e % no cursor).</p>
-          <div class="chart-box"><canvas id="chartComposicao"></canvas></div>
         </div>
       </section>
 
@@ -187,7 +188,7 @@
             <div class="checkbox-wrapper no-print">
               <input checked type="checkbox" class="check" id="chkProvaReal" />
               <label for="chkProvaReal" class="label">
-                <svg width="34" height="34" viewBox="0 0 95 95">
+                <svg width="32" height="32" viewBox="0 0 95 95">
                   <rect x="30" y="20" width="50" height="50" stroke="#264143" stroke-width="4" fill="none"></rect>
                   <g transform="translate(0,-952.36222)">
                     <path d="m 56,963 c -102,122 6,9 7,9 17,-5 -66,69 -38,52 122,-77 -7,14 18,4 29,-11 45,-43 23,-4" stroke="#DE5499" stroke-width="5" fill="none" class="path1"></path>
@@ -197,7 +198,7 @@
               </label>
             </div>
           </div>
-          <div id="wrapProvaReal" class="table-wrap" style="margin-top: 0.75rem;">
+          <div id="wrapProvaReal" class="table-wrap" style="margin-top: 0.65rem;">
             <table>
               <thead>
                 <tr>
@@ -220,7 +221,7 @@
     <div class="mario-easter-egg" title="Dica LRF: Limite Máximo Municipal = 60% (54% Executivo + 6% Legislativo)">
       <div class="mario-mush">🍄</div>
       <div class="mario-qbox">?</div>
-      <span style="font-size: 0.78rem; font-weight: 700; color: var(--brand);">Dica LRF (passe o mouse)</span>
+      <span style="font-size: 0.9rem; color: var(--brand);">Dica LRF (passe o mouse)</span>
     </div>
   </footer>
 
@@ -280,7 +281,7 @@
     function criarGradienteArcoIris(ctx, horizontal = false) {
       const grad = horizontal
         ? ctx.createLinearGradient(0, 0, 520, 0)
-        : ctx.createLinearGradient(0, 280, 0, 0);
+        : ctx.createLinearGradient(0, 260, 0, 0);
       grad.addColorStop(0, '#8b5cf6');
       grad.addColorStop(0.25, '#3b82f6');
       grad.addColorStop(0.5, '#10b981');
@@ -349,11 +350,13 @@
       );
       const dadosPct = estadoAtual.meses.map((m, i) => m.rclMensal > 0 ? Number(((dadosDtp[i] / m.rclMensal) * 100).toFixed(2)) : 0);
 
-      // Paleta arco-íris vibrante por barra
       const rainbowRcl = ['#6366f1', '#3b82f6', '#06b6d4', '#10b981', '#84cc16', '#eab308', '#f97316', '#ef4444', '#ec4899', '#d946ef', '#8b5cf6', '#0ea5e9'];
       const rainbowDtp = rainbowRcl.map(hex => hex + '99');
 
-      // 1. GRÁFICO COMBINADO: BARRAS (RCL vs DTP) + LINHA (RAZÃO %)
+      Chart.defaults.font.family = "'Schoolbell', cursive";
+      Chart.defaults.font.size = 13;
+
+      // 1. COMBINADO: BARRAS (RCL vs DTP) + LINHA (RAZÃO %)
       const ctxEv = document.getElementById('chartEvolucao').getContext('2d');
       if (chartEvolucao) chartEvolucao.destroy();
       chartEvolucao = new Chart(ctxEv, {
@@ -378,7 +381,7 @@
         }
       });
 
-      // 2. GRÁFICO DEDICADO: TENDÊNCIA MENSAL DA RCL (ÁREA ARCO-ÍRIS)
+      // 2. TENDÊNCIA MENSAL DA RCL
       const ctxRcl = document.getElementById('chartRclTrend').getContext('2d');
       const gradArea = ctxRcl.createLinearGradient(0, 0, 520, 0);
       gradArea.addColorStop(0, 'rgba(139, 92, 246, 0.35)');
@@ -412,15 +415,13 @@
           animation: { duration: 1300, easing: 'easeOutCubic' },
           plugins: {
             legend: { display: false },
-            tooltip: {
-              callbacks: { label: ctx => ` RCL: ${MscEngine.formatarMoeda(ctx.parsed.y)}` }
-            }
+            tooltip: { callbacks: { label: ctx => ` RCL: ${MscEngine.formatarMoeda(ctx.parsed.y)}` } }
           },
           scales: { y: { beginAtZero: true } }
         }
       });
 
-      // 3. GRÁFICO DEDICADO: BARRAS HORIZONTAIS ARCO-ÍRIS (DTP vs LIMITES LRF — ESTILO PIPELINE)
+      // 3. BARRAS HORIZONTAIS LRF
       const ctxLrf = document.getElementById('chartLimitesLrf').getContext('2d');
       if (chartLimitesLrf) chartLimitesLrf.destroy();
       chartLimitesLrf = new Chart(ctxLrf, {
@@ -440,7 +441,7 @@
             backgroundColor: ['#7c3aed', '#0284c7', '#10b981', '#f59e0b', '#f97316', '#ec4899'],
             borderRadius: 999,
             borderSkipped: false,
-            barThickness: 22
+            barThickness: 20
           }]
         },
         options: {
@@ -458,7 +459,7 @@
         }
       });
 
-      // 4. GRÁFICO DE ROSCA DINÂMICO POR PODER (COM R$ E % NO TOOLTIP)
+      // 4. ROSCA DINÂMICA POR PODER
       let pieLabels, pieData, pieColors;
       if (incLeg && !incExec) {
         document.getElementById('tituloPizza').textContent = 'Participação do Legislativo na DTP Total (12M)';
@@ -501,9 +502,9 @@
           maintainAspectRatio: false,
           cutout: '62%',
           animation: { animateRotate: true, animateScale: true, duration: 1200 },
-          layout: { padding: { bottom: 12 } },
+          layout: { padding: { bottom: 10 } },
           plugins: {
-            legend: { position: 'bottom', labels: { boxWidth: 14, padding: 14 } },
+            legend: { position: 'bottom', labels: { boxWidth: 14, padding: 12 } },
             tooltip: {
               callbacks: {
                 label: (ctx) => {
