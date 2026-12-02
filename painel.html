@@ -42,7 +42,6 @@
       </div>
 
       <div style="display: flex; gap: 0.65rem; flex-wrap: wrap; align-items: center;" class="no-print">
-        <!-- BOTÃO FAVORITOS (favoritos.txt) -->
         <div class="fav-wrap" id="favBoxPainel" style="display: none;">
           <input type="checkbox" id="favAtual" />
           <label for="favAtual">
@@ -73,11 +72,12 @@
       <div style="display: flex; gap: 0.75rem; justify-content: center; flex-wrap: wrap;">
         <a href="importacao.html" class="btn-std primary">Ir para Importação</a>
         <button type="button" class="btn-std" onclick="carregarDemoRapido('4312476EX')">Carregar Morro Reuter/RS</button>
+        <button type="button" class="btn-std" onclick="carregarDemoRapido('4314423EX')">Carregar Picada Café/RS</button>
       </div>
     </div>
 
     <div id="dashboardContent" style="display: none;">
-      <!-- FILTRO DE PODERES COM MULTI CHECKBOX (multi checkbox.txt) -->
+      <!-- FILTRO DE PODERES -->
       <section class="card no-print" style="margin-bottom: 1.25rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
         <div>
           <strong style="font-size: 0.9rem; color: var(--brand);">Filtrar Poderes na DTP (LRF art. 20):</strong>
@@ -136,21 +136,37 @@
         </div>
       </section>
 
-      <!-- GRÁFICOS: EVOLUÇÃO MENSAL + PIZZA/ROSCA DINÂMICA -->
+      <!-- LINHA 1 DE GRÁFICOS (ARCO-ÍRIS + ANIMAÇÕES): CONFRONTO BARRAS+LINHA & INDICADOR RCL -->
       <section class="grid-2" style="margin-bottom: 1.25rem;">
-        <div class="card">
-          <h2 class="card-title">Evolução Mensal: RCL vs. DTP &amp; % DLP/RCL</h2>
-          <p class="card-subtitle">Barras mensais (R$) com linha de comprometimento percentual (<code>% DLP/RCL</code>).</p>
+        <div class="chart-card-modern">
+          <h2 class="card-title">Confronto Receita (RCL) vs. Despesa (DLP) &amp; Razão %</h2>
+          <p class="card-subtitle">Barras agrupadas (R$) com linha sobreposta da razão <code>% DLP / RCL</code> no eixo direito.</p>
           <div class="chart-box"><canvas id="chartEvolucao"></canvas></div>
         </div>
-        <div class="card">
+
+        <div class="chart-card-modern" style="animation-delay: 0.1s;">
+          <h2 class="card-title">Indicador RCL: Tendência Mensal de Arrecadação</h2>
+          <p class="card-subtitle">Evolução mensal da Receita Corrente Líquida com preenchimento gradiente arco-íris.</p>
+          <div class="chart-box"><canvas id="chartRclTrend"></canvas></div>
+        </div>
+      </section>
+
+      <!-- LINHA 2 DE GRÁFICOS: BARRAS HORIZONTAIS LRF (ESTILO PIPELINE) & ROSCA DINÂMICA -->
+      <section class="grid-2" style="margin-bottom: 1.25rem;">
+        <div class="chart-card-modern" style="animation-delay: 0.2s;">
+          <h2 class="card-title">Indicador DTP &amp; Termômetro dos Limites LRF (%)</h2>
+          <p class="card-subtitle">Comparativo colorido em barras horizontais: comprometimento atual vs. Alerta, Prudencial e Máximo.</p>
+          <div class="chart-box"><canvas id="chartLimitesLrf"></canvas></div>
+        </div>
+
+        <div class="chart-card-modern" style="animation-delay: 0.3s;">
           <h2 class="card-title" id="tituloPizza">Composição das Receitas Correntes (12M)</h2>
           <p class="card-subtitle" id="subPizza">Atualiza conforme os Poderes selecionados (valores em R$ e % no cursor).</p>
           <div class="chart-box"><canvas id="chartComposicao"></canvas></div>
         </div>
       </section>
 
-      <!-- PARECER TÉCNICO (notas.txt) + PROVA REAL SICONFI (chekcbox risco.txt) -->
+      <!-- PARECER TÉCNICO + PROVA REAL SICONFI -->
       <section class="grid-2">
         <div class="notes-card">
           <div class="chat-header">Parecer Técnico &amp; Anotações da Análise (Supabase)</div>
@@ -168,7 +184,6 @@
         <div class="card">
           <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.5rem;">
             <h2 class="card-title" style="margin: 0;">Prova Real Siconfi</h2>
-            <!-- CHECKBOX RISCO À MÃO (chekcbox risco.txt) -->
             <div class="checkbox-wrapper no-print">
               <input checked type="checkbox" class="check" id="chkProvaReal" />
               <label for="chkProvaReal" class="label">
@@ -202,7 +217,6 @@
 
   <footer class="site-footer">
     <span>SIG I & II • Faculdade de Ciências Econômicas — UFRGS</span>
-    <!-- EASTER EGG MARIO (cogumelo mario.txt) -->
     <div class="mario-easter-egg" title="Dica LRF: Limite Máximo Municipal = 60% (54% Executivo + 6% Legislativo)">
       <div class="mario-mush">🍄</div>
       <div class="mario-qbox">?</div>
@@ -215,7 +229,7 @@
   <script>
     AuthService.preencherCabecalho();
     let estadoAtual = MscEngine.carregarEstado();
-    let chartEvolucao = null, chartComposicao = null;
+    let chartEvolucao = null, chartRclTrend = null, chartLimitesLrf = null, chartComposicao = null;
     const notasLocais = [];
 
     ['chkExec', 'chkLeg', 'chkJud'].forEach(id => {
@@ -261,6 +275,18 @@
       const fav = document.getElementById('favAtual').checked;
       const res = await CloudRepo.salvarApuracao(estadoAtual, notasLocais.join(' | '), fav);
       if (res.data) { estadoAtual.cloudId = res.data.id; MscEngine.salvarEstado(estadoAtual); }
+    }
+
+    function criarGradienteArcoIris(ctx, horizontal = false) {
+      const grad = horizontal
+        ? ctx.createLinearGradient(0, 0, 520, 0)
+        : ctx.createLinearGradient(0, 280, 0, 0);
+      grad.addColorStop(0, '#8b5cf6');
+      grad.addColorStop(0.25, '#3b82f6');
+      grad.addColorStop(0.5, '#10b981');
+      grad.addColorStop(0.75, '#f59e0b');
+      grad.addColorStop(1, '#ec4899');
+      return grad;
     }
 
     function renderizarPainel() {
@@ -311,11 +337,11 @@
         <tr style="background:#EDDCD9; font-weight:700;"><td>Total Consolidado</td><td class="mono">Município</td><td class="num">${MscEngine.formatarMoeda(t.dtpConsolidado)}</td><td class="num">${MscEngine.formatarPct(t.pctConsolidado)}</td><td class="num">60,00%</td></tr>
       `;
 
-      renderizarGraficos(incExec, incLeg, incJud);
+      renderizarGraficos(incExec, incLeg, incJud, pctDtp, limiteMax);
       renderizarProvaReal();
     }
 
-    function renderizarGraficos(incExec, incLeg, incJud) {
+    function renderizarGraficos(incExec, incLeg, incJud, pctAtual, limiteMax) {
       const labels = estadoAtual.meses.map(m => m.periodo);
       const dadosRcl = estadoAtual.meses.map(m => m.rclMensal);
       const dadosDtp = estadoAtual.meses.map(m =>
@@ -323,18 +349,28 @@
       );
       const dadosPct = estadoAtual.meses.map((m, i) => m.rclMensal > 0 ? Number(((dadosDtp[i] / m.rclMensal) * 100).toFixed(2)) : 0);
 
+      // Paleta arco-íris vibrante por barra
+      const rainbowRcl = ['#6366f1', '#3b82f6', '#06b6d4', '#10b981', '#84cc16', '#eab308', '#f97316', '#ef4444', '#ec4899', '#d946ef', '#8b5cf6', '#0ea5e9'];
+      const rainbowDtp = rainbowRcl.map(hex => hex + '99');
+
+      // 1. GRÁFICO COMBINADO: BARRAS (RCL vs DTP) + LINHA (RAZÃO %)
+      const ctxEv = document.getElementById('chartEvolucao').getContext('2d');
       if (chartEvolucao) chartEvolucao.destroy();
-      chartEvolucao = new Chart(document.getElementById('chartEvolucao'), {
+      chartEvolucao = new Chart(ctxEv, {
         data: {
           labels,
           datasets: [
-            { type: 'bar', label: 'RCL Mensal (R$)', data: dadosRcl, backgroundColor: '#264143', borderRadius: 4, yAxisID: 'y' },
-            { type: 'bar', label: 'DLP Selecionada (R$)', data: dadosDtp, backgroundColor: '#DE5499', borderRadius: 4, yAxisID: 'y' },
-            { type: 'line', label: '% DLP / RCL (Mês)', data: dadosPct, borderColor: '#E99F4C', backgroundColor: '#E99F4C', borderWidth: 3, tension: 0.3, yAxisID: 'y1' }
+            { type: 'bar', label: 'RCL Mensal (R$)', data: dadosRcl, backgroundColor: rainbowRcl, borderRadius: 8, borderSkipped: false, yAxisID: 'y' },
+            { type: 'bar', label: 'DLP Selecionada (R$)', data: dadosDtp, backgroundColor: rainbowDtp, borderColor: '#264143', borderWidth: 1.5, borderRadius: 8, borderSkipped: false, yAxisID: 'y' },
+            { type: 'line', label: 'Razão % DLP / RCL', data: dadosPct, borderColor: '#ff135a', backgroundColor: '#ffffff', pointBackgroundColor: '#ff135a', pointRadius: 4, pointHoverRadius: 7, borderWidth: 3, tension: 0.38, yAxisID: 'y1' }
           ]
         },
         options: {
-          responsive: true, maintainAspectRatio: false,
+          responsive: true,
+          maintainAspectRatio: false,
+          animation: { duration: 1100, easing: 'easeOutQuart' },
+          interaction: { mode: 'index', intersect: false },
+          plugins: { legend: { position: 'top' } },
           scales: {
             y: { position: 'left', beginAtZero: true },
             y1: { position: 'right', beginAtZero: true, grid: { drawOnChartArea: false }, ticks: { callback: v => v + '%' } }
@@ -342,37 +378,129 @@
         }
       });
 
-      // GRÁFICO DE ROSCA DINÂMICO POR PODER (com R$ e % no tooltip)
+      // 2. GRÁFICO DEDICADO: TENDÊNCIA MENSAL DA RCL (ÁREA ARCO-ÍRIS)
+      const ctxRcl = document.getElementById('chartRclTrend').getContext('2d');
+      const gradArea = ctxRcl.createLinearGradient(0, 0, 520, 0);
+      gradArea.addColorStop(0, 'rgba(139, 92, 246, 0.35)');
+      gradArea.addColorStop(0.35, 'rgba(16, 185, 129, 0.35)');
+      gradArea.addColorStop(0.7, 'rgba(245, 158, 11, 0.35)');
+      gradArea.addColorStop(1, 'rgba(236, 72, 153, 0.35)');
+
+      if (chartRclTrend) chartRclTrend.destroy();
+      chartRclTrend = new Chart(ctxRcl, {
+        type: 'line',
+        data: {
+          labels,
+          datasets: [{
+            label: 'RCL Mensal (R$)',
+            data: dadosRcl,
+            fill: true,
+            backgroundColor: gradArea,
+            borderColor: criarGradienteArcoIris(ctxRcl, true),
+            borderWidth: 4,
+            pointBackgroundColor: rainbowRcl,
+            pointBorderColor: '#ffffff',
+            pointBorderWidth: 2,
+            pointRadius: 5,
+            pointHoverRadius: 8,
+            tension: 0.4
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          animation: { duration: 1300, easing: 'easeOutCubic' },
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              callbacks: { label: ctx => ` RCL: ${MscEngine.formatarMoeda(ctx.parsed.y)}` }
+            }
+          },
+          scales: { y: { beginAtZero: true } }
+        }
+      });
+
+      // 3. GRÁFICO DEDICADO: BARRAS HORIZONTAIS ARCO-ÍRIS (DTP vs LIMITES LRF — ESTILO PIPELINE)
+      const ctxLrf = document.getElementById('chartLimitesLrf').getContext('2d');
+      if (chartLimitesLrf) chartLimitesLrf.destroy();
+      chartLimitesLrf = new Chart(ctxLrf, {
+        type: 'bar',
+        data: {
+          labels: ['DLP Selecionada (%)', 'DLP Executivo (%)', 'DLP Legislativo (%)', 'Limite Alerta (90%)', 'Limite Prudencial (95%)', 'Limite Máximo LRF'],
+          datasets: [{
+            label: '% sobre RCL Ajustada',
+            data: [
+              Number(pctAtual.toFixed(2)),
+              Number(estadoAtual.totais.pctExecutivo.toFixed(2)),
+              Number(estadoAtual.totais.pctLegislativo.toFixed(2)),
+              Number((limiteMax * 0.90).toFixed(2)),
+              Number((limiteMax * 0.95).toFixed(2)),
+              limiteMax
+            ],
+            backgroundColor: ['#7c3aed', '#0284c7', '#10b981', '#f59e0b', '#f97316', '#ec4899'],
+            borderRadius: 999,
+            borderSkipped: false,
+            barThickness: 22
+          }]
+        },
+        options: {
+          indexAxis: 'y',
+          responsive: true,
+          maintainAspectRatio: false,
+          animation: { duration: 1200, easing: 'easeOutBounce' },
+          plugins: {
+            legend: { display: false },
+            tooltip: { callbacks: { label: ctx => ` ${ctx.parsed.x.toFixed(2).replace('.', ',')}% da RCL Ajustada` } }
+          },
+          scales: {
+            x: { beginAtZero: true, max: Math.max(65, Math.ceil(pctAtual + 5)), ticks: { callback: v => v + '%' } }
+          }
+        }
+      });
+
+      // 4. GRÁFICO DE ROSCA DINÂMICO POR PODER (COM R$ E % NO TOOLTIP)
       let pieLabels, pieData, pieColors;
       if (incLeg && !incExec) {
         document.getElementById('tituloPizza').textContent = 'Participação do Legislativo na DTP Total (12M)';
         document.getElementById('subPizza').textContent = 'Câmara Municipal (PO 20231) frente ao restante da folha municipal.';
         pieLabels = ['Poder Legislativo (PO 20231)', 'Demais Poderes (Executivo)'];
         pieData = [estadoAtual.totais.dtpLegislativo, estadoAtual.totais.dtpExecutivo];
-        pieColors = ['#DE5499', '#cbd5e1'];
+        pieColors = ['#ec4899', '#3b82f6'];
       } else if (incExec && !incLeg) {
         document.getElementById('tituloPizza').textContent = 'Executivo: Folha vs. Margem Livre da RCL (12M)';
         document.getElementById('subPizza').textContent = 'Parcela da RCL Ajustada comprometida pelo Poder Executivo.';
         const livre = Math.max(0, estadoAtual.totais.rclAjustada - estadoAtual.totais.dtpExecutivo);
         pieLabels = ['DLP Poder Executivo', 'Demais Recursos da RCL'];
         pieData = [estadoAtual.totais.dtpExecutivo, livre];
-        pieColors = ['#264143', '#E99F4C'];
+        pieColors = ['#8b5cf6', '#10b981'];
       } else {
         document.getElementById('tituloPizza').textContent = 'Composição das Receitas Correntes (12M)';
         document.getElementById('subPizza').textContent = 'Distribuição oficial por Natureza da Receita (NR 11, NR 17 e Outras).';
         const c = estadoAtual.composicaoReceita;
         pieLabels = ['Impostos e Taxas (NR 11)', 'Transferências Correntes (NR 17)', 'Outras Receitas Correntes'];
         pieData = [c.impostos, c.transferencias, c.outras];
-        pieColors = ['#264143', '#DE5499', '#E99F4C'];
+        pieColors = ['#7c3aed', '#ec4899', '#10b981'];
       }
 
       const somaPie = pieData.reduce((a, b) => a + Math.abs(b), 0) || 1;
       if (chartComposicao) chartComposicao.destroy();
       chartComposicao = new Chart(document.getElementById('chartComposicao'), {
         type: 'doughnut',
-        data: { labels: pieLabels, datasets: [{ data: pieData, backgroundColor: pieColors, borderColor: '#fff', borderWidth: 3 }] },
+        data: {
+          labels: pieLabels,
+          datasets: [{
+            data: pieData,
+            backgroundColor: pieColors,
+            borderColor: '#ffffff',
+            borderWidth: 3,
+            hoverOffset: 12
+          }]
+        },
         options: {
-          responsive: true, maintainAspectRatio: false,
+          responsive: true,
+          maintainAspectRatio: false,
+          cutout: '62%',
+          animation: { animateRotate: true, animateScale: true, duration: 1200 },
           layout: { padding: { bottom: 12 } },
           plugins: {
             legend: { position: 'bottom', labels: { boxWidth: 14, padding: 14 } },
